@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGE Delivery Studio</title>
+<meta name="claude:search" content="A personal delivery studio app in a dark neon style. You build an offerings library in Starter, Growth and Enterprise tiers, customize client deliveries with add-ons and move them through stages, and set up Copilot Notebooks from templates, with a kit of reference files created in OneDrive and a setup checklist. Looks like a dark plum mobile app with neon pink and cyan accents and a bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#110A1C;--card:#1C1230;--card2:#241840;--line:#3A2858;--ink:#F7EEFF;--soft:#CDBEE6;--mute:#A99BC4;--pink:#FF5FA2;--pink2:#FF7DB8;--cyan:#5CE1E6;--dark:#110A1C}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05}
+h2{font-size:20px}
+h3{font-size:16px;line-height:1.25}
+a{color:var(--pink2);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700}
+.bolt{width:36px;height:36px;border-radius:12px;background:var(--pink);display:grid;place-items:center;flex:none}
+.me{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:var(--card2);display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;flex:none}
+.label{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan);font-weight:600}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+.muted{color:var(--soft);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 18px;border-radius:16px;border:0;background:var(--pink);color:var(--dark);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;border:1.5px solid var(--cyan);color:var(--ink)}
+.btn.plain{background:var(--card2);color:var(--ink)}
+.btn.sm{min-height:44px;padding:0 14px;border-radius:12px;font-size:14px}
+.btn.danger{background:transparent;color:var(--pink2);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.card.glow{border-color:var(--cyan)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home .span{grid-column:1/-1}}
+section{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px dashed var(--pink);background:transparent;color:var(--pink2);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--cyan);border:1px solid var(--cyan);color:var(--dark)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600;color:var(--soft)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--dark);border-color:var(--ink)}
+.offer{display:flex;flex-direction:column;gap:10px}
+.offer.hot{background:var(--pink);border-color:var(--pink);color:var(--dark)}
+.offer.hot .mono,.offer.hot .muted{color:#3B0A24}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cyan);flex:none}
+.offer.hot .ico{background:var(--dark)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card2);font-size:13px;color:var(--soft)}
+.offer.hot .tag{background:rgba(17,10,28,.15);color:var(--dark)}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bar i{height:6px;border-radius:3px;background:var(--line)}
+.bar i.on{background:var(--pink)}
+.stages{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute)}
+.stages b{color:var(--cyan)}
+.list{display:flex;flex-direction:column;gap:10px}
+.link{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;width:100%;text-align:left}
+.link span{color:var(--pink2)}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--soft)}
+nav.tabbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;height:66px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);font-size:12px;font-weight:600}
+nav.tabbar a[aria-current=page]{color:var(--pink2)}
+nav.tabbar svg{width:22px;height:22px}
+.notice{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--card2);color:var(--soft);font-size:14px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:rgba(5,2,10,.7)}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+legend{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px;padding:0}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font:13px/1.55 "JetBrains Mono",monospace;color:var(--soft);max-height:46vh;overflow:auto}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}.steps li{padding-left:4px}.steps li::marker{color:var(--cyan);font-family:"JetBrains Mono",monospace;font-weight:600}
+.live{background:var(--cyan);color:var(--dark)}.kit{background:var(--pink);color:var(--dark)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--cyan);color:var(--dark);font-weight:600;padding:10px 16px;border-radius:12px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand"><div class="bolt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#110A1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>OGE Delivery Studio</div>
+<div class="me" aria-hidden="true">J</div>
+</header>
+<div id="note" class="notice" hidden></div>
+<main id="view"></main>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+<a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+<a href="#deliveries" data-v="deliveries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Deliveries</a>
+<a href="#library" data-v="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg>Library</a>
+<a href="#notebooks" data-v="workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Notebooks</a>
+</nav>
+
+<dialog id="dlg"><form id="dform" method="dialog"></form></dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const ADDONS=['Branding kit','Skills','Quality gates','Training','Value report','Hypercare'];
+const TONES=['Playful','Polished','Technical'],DEPTHS=['Lite','Pro','Deep-dive'],AUDS=['Execs','Makers','End users'];
+const TIERS=['Starter','Growth','Enterprise'];
+const STAGES=['Intake','Build','Quality check','Delivered'];
+const TEMPLATES={
+ 'Sales enablement':{purpose:'Help sellers find product facts, pricing rules and win stories fast.',instructions:'You are a sales enablement assistant. Answer from the attached playbooks and case studies only. Keep answers short, cite the source file, and say when something is not covered.',sources:'Sales playbook\nProduct one-pagers\nCase studies\nPricing guidelines',prompts:'Summarize our pitch for a [industry] buyer\nWhat objections come up most and how do we answer them?\nDraft a follow-up email after a discovery call'},
+ 'HR policy helper':{purpose:'Answer employee questions about policies and benefits.',instructions:'You are an HR policy helper. Answer only from the attached handbook and policy files. Be warm and plain-spoken. For anything personal or sensitive, point people to HR directly.',sources:'Employee handbook\nBenefits guide\nLeave and time-off policy',prompts:'How much parental leave do we get?\nHow do I submit an expense?\nWhat holidays does the company observe?'},
+ 'Project PMO':{purpose:'Keep a project team aligned on status, risks and decisions.',instructions:'You are a project assistant. Use the attached plans, RAID log and meeting notes. Flag risks and overdue items, and keep status summaries to five bullets.',sources:'Project plan\nRAID log\nMeeting notes folder\nStatus reports',prompts:'Write this week\u2019s status update\nWhat risks are open and who owns them?\nWhat was decided in the last steering meeting?'},
+ 'Customer support':{purpose:'Help support agents resolve tickets with approved answers.',instructions:'You are a support assistant. Use the knowledge base articles and known issues list. Give step-by-step fixes and suggest when to escalate.',sources:'Knowledge base\nKnown issues list\nEscalation guide',prompts:'How do I fix [error]?\nDraft a reply to an upset customer\nWhen should this ticket be escalated?'},
+ 'Blank':{purpose:'',instructions:'',sources:'',prompts:''}
+};
+const COLS=['offerings','deliveries','workspaces'];
+const S={offerings:[],deliveries:[],workspaces:[]};
+let db=null,mode='loading',libTier='All',dTab='Active';
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ---------- storage ---------- */
+const LS='oge-studio-v1';
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');COLS.forEach(c=>S[c]=d[c]||[])}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function save(col,obj){
+ obj.updated=Date.now();
+ const i=S[col].findIndex(x=>x.id===obj.id);
+ if(i<0)S[col].push(obj);else S[col][i]=obj;
+ render();
+ if(db){try{await db.doc(col+'/'+obj.id).set(obj)}catch(e){toast('Could not save. Try again.')}}else lsSave();
+}
+async function remove(col,id){
+ S[col]=S[col].filter(x=>x.id!==id);render();
+ if(db){try{await db.doc(col+'/'+id).delete()}catch(e){toast('Could not delete. Try again.')}}else lsSave();
+}
+function fallback(msg){if(mode!=='loading')return;mode='local';lsLoad();const n=$('note');n.hidden=false;n.textContent=msg;render()}
+async function boot(){
+ render();
+ const timer=setTimeout(()=>fallback('Your saved studio is taking a while to load. Changes for now are kept on this device only.'),10000);
+ let got=0;
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);fallback('Sign in to claude.ai to save your studio. For now changes are kept on this device only.');return}
+ COLS.forEach(c=>db.collection(c).onSnapshot(snap=>{
+  S[c]=snap.docs.map(d=>d.data());
+  if(++got>=COLS.length&&mode==='loading'){clearTimeout(timer);mode='db'}
+  if(mode!=='local')render();
+ },()=>{clearTimeout(timer);db=null;fallback('Could not reach your saved studio. Changes for now are kept on this device only.')}));
+}
+
+/* ---------- pieces ---------- */
+const byTime=(a,b)=>(b.updated||0)-(a.updated||0);
+const offerName=id=>S.offerings.find(o=>o.id===id)?.name||'Custom delivery';
+function bar(stage){return '<div class="bar" aria-hidden="true">'+STAGES.map((_,i)=>'<i class="'+(i<=stage?'on':'')+'"></i>').join('')+'</div>'}
+function stageLine(stage){return '<div class="stages">'+STAGES.map((s,i)=>i===stage?'<b>'+s+'</b>':s).join(' \u00b7 ')+'</div>'}
+function deliveryCard(d){
+ const st=d.stage|0;
+ return '<div class="card"><div class="list">'+
+ '<div class="between"><h3>'+esc(d.client)+'</h3><span class="mono">'+esc(d.due||'')+'</span></div>'+
+ '<div class="muted">'+esc(offerName(d.offering))+'</div>'+bar(st)+stageLine(st)+
+ (d.addons?.length?'<div class="chips">'+d.addons.map(a=>'<span class="tag">'+esc(a)+'</span>').join('')+'</div>':'')+
+ '<div class="mono">'+[d.tone,d.depth,d.audience].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>'+
+ '<div class="row">'+(st<3?'<button class="btn sm" data-act="advance" data-id="'+esc(d.id)+'">Move to '+STAGES[st+1]+'</button>':'<span class="tag">Delivered</span>')+
+ '<button class="btn sm plain" data-act="editDelivery" data-id="'+esc(d.id)+'">Customize</button></div></div></div>';
+}
+function offerCard(o,hot){
+ return '<div class="card offer'+(hot?' hot':'')+'">'+
+ '<div class="between"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+(hot?'#FF7DB8':'#110A1C')+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><span class="tag">'+esc(o.tier)+'</span></div>'+
+ '<h3>'+esc(o.name)+'</h3>'+(o.summary?'<div class="muted">'+esc(o.summary)+'</div>':'')+
+ '<div class="mono">'+[o.timeline,o.price].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>'+
+ (o.addons?.length?'<div class="mono">Includes: '+o.addons.map(esc).join(', ')+'</div>':'')+
+ '<div class="row"><button class="btn sm'+(hot?' plain':'')+'" data-act="newDelivery" data-offer="'+esc(o.id)+'">Use it</button>'+
+ '<button class="btn sm plain" data-act="editOffer" data-id="'+esc(o.id)+'">Edit</button>'+
+ (o.tier!=='Enterprise'?'<button class="btn sm plain" data-act="scale" data-id="'+esc(o.id)+'">Scale up</button>':'')+'</div></div>';
+}
+function empty(text,act,btn){return '<div class="empty"><p style="margin:0 0 12px">'+text+'</p><button class="btn sm" data-act="'+act+'">'+btn+'</button></div>'}
+
+/* ---------- views ---------- */
+function vToday(){
+ const active=S.deliveries.filter(d=>(d.stage|0)<3).sort(byTime);
+ const offers=[...S.offerings].sort(byTime).slice(0,4);
+ const hour=new Date().getHours();
+ const hi=hour<12?'Good morning':hour<18?'Hey':'Good evening';
+ return '<section><div class="label">Human powered \u00b7 AI amplified</div><h1 style="margin-top:6px">'+hi+' Jenn,<br>what are we shipping today?</h1>'+
+ '<div class="row" style="margin-top:16px"><button class="btn" data-act="newDelivery">+ New delivery</button><button class="btn ghost" data-act="newWorkspace">New workspace</button></div></section>'+
+ '<div class="home" style="margin-top:20px">'+
+ '<div class="card span"><div class="between"><h2>In flight</h2><a href="#deliveries">All deliveries</a></div><div class="grid" style="margin-top:12px">'+
+ (active.length?active.slice(0,3).map(deliveryCard).join(''):'<div class="empty" style="grid-column:1/-1">Nothing in flight. Start a delivery from an offering.</div>')+'</div></div>'+
+ '<div class="card"><div class="between"><h2>Offerings library</h2><a href="#library">Browse</a></div><div class="list" style="margin-top:12px">'+
+ (offers.length?offers.map(o=>'<button class="link" data-act="newDelivery" data-offer="'+esc(o.id)+'">'+esc(o.name)+' <span class="mono" style="color:var(--mute)">'+esc(o.tier)+'</span></button>').join(''):empty('Your library is empty. Add your first offering.','newOffer','+ Add offering'))+'</div></div>'+
+ '<div class="card glow"><h2>Copilot Notebook creator</h2><p class="muted" style="margin:6px 0 12px">Pick a template and the studio builds the notebook kit: a OneDrive folder with the client brief and starter prompts, plus a setup checklist.</p><div class="list">'+
+ Object.keys(TEMPLATES).map(t=>'<button class="link" data-act="newWorkspace" data-tpl="'+esc(t)+'">'+(t==='Blank'?'Start from blank':esc(t))+'<span>\u2192</span></button>').join('')+'</div></div>'+
+ '</div>';
+}
+function vDeliveries(){
+ const list=S.deliveries.filter(d=>dTab==='Active'?(d.stage|0)<3:(d.stage|0)===3).sort(byTime);
+ return '<section><div class="between"><h1>Deliveries</h1><button class="btn" data-act="newDelivery">+ New</button></div>'+
+ '<div class="tabs" style="margin-top:14px">'+['Active','Delivered'].map(t=>'<button class="tab" aria-pressed="'+(dTab===t)+'" data-act="dTab" data-v="'+t+'">'+t+'</button>').join('')+'</div>'+
+ '<div class="grid" style="margin-top:14px">'+(list.length?list.map(deliveryCard).join(''):'<div class="empty" style="grid-column:1/-1">'+(dTab==='Active'?'No active deliveries yet.':'Nothing delivered yet.')+'</div>')+'</div></section>';
+}
+function vLibrary(){
+ const list=S.offerings.filter(o=>libTier==='All'||o.tier===libTier).sort((a,b)=>TIERS.indexOf(a.tier)-TIERS.indexOf(b.tier)||String(a.name).localeCompare(b.name));
+ const count=t=>S.offerings.filter(o=>o.tier===t).length;
+ return '<section><div class="between"><h1>Offerings library</h1><button class="btn" data-act="newOffer">+ Offering</button></div>'+
+ '<p class="muted">Package what you deliver once, then reuse it and scale it up a tier.</p>'+
+ '<div class="tabs" style="margin-top:6px">'+['All',...TIERS].map(t=>'<button class="tab" aria-pressed="'+(libTier===t)+'" data-act="tier" data-v="'+t+'">'+t+(t==='All'?'':' '+count(t))+'</button>').join('')+'</div>'+
+ '<div class="grid" style="margin-top:14px">'+(list.length?list.map((o,i)=>offerCard(o,i===0)).join(''):'<div style="grid-column:1/-1">'+empty('No offerings here yet.','newOffer','+ Add offering')+'</div>')+'</div></section>';
+}
+function vWorkspaces(){
+ const list=[...S.workspaces].sort(byTime);
+ const st=w=>w.notebookUrl?'<span class="tag live">Live</span>':w.kit?'<span class="tag kit">Kit ready</span>':'<span class="tag">Draft</span>';
+ return '<section><div class="between"><h1>Copilot Notebooks</h1><button class="btn" data-act="newWorkspace">+ New</button></div>'+
+ '<p class="muted">Each notebook gets a kit in your OneDrive and a short checklist to finish it in Copilot.</p>'+
+ '<div class="grid" style="margin-top:14px">'+(list.length?list.map(w=>'<div class="card"><div class="list"><div class="between"><div class="label">'+esc(w.template)+'</div>'+st(w)+'</div><h3>'+esc(w.name)+'</h3><div class="muted">'+esc(w.client||'')+'</div>'+
+ '<div class="row">'+(w.notebookUrl&&/^https:\/\//.test(w.notebookUrl)?'<a class="btn sm" href="'+esc(w.notebookUrl)+'" target="_blank" rel="noopener">Open notebook</a>':!w.kit?'<button class="btn sm" data-act="kit" data-id="'+esc(w.id)+'">Create notebook kit</button>':'')+
+ (w.kit||w.notebookUrl?'<button class="btn sm plain" data-act="checklist" data-id="'+esc(w.id)+'">Checklist</button>':'')+
+ '<button class="btn sm plain" data-act="editWorkspace" data-id="'+esc(w.id)+'">Edit</button></div></div></div>').join(''):'<div style="grid-column:1/-1">'+empty('No notebooks yet.','newWorkspace','+ New notebook')+'</div>')+'</div></section>';
+}
+let view='today';
+function render(){
+ const v={today:vToday,deliveries:vDeliveries,library:vLibrary,workspaces:vWorkspaces}[view]||vToday;
+ $('view').innerHTML=mode==='loading'?'<div class="empty" style="margin-top:30px">Loading your studio\u2026</div>':v();
+ document.querySelectorAll('nav.tabbar a').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+function route(){let h=location.hash.slice(1);if(h==='notebooks')h='workspaces';view=['today','deliveries','library','workspaces'].includes(h)?h:'today';render();scrollTo(0,0)}
+
+/* ---------- forms ---------- */
+const dlg=$('dlg'),form=$('dform');
+let onSubmit=null;
+function open(html,submit){form.innerHTML=html;onSubmit=submit;dlg.showModal();form.querySelector('input,select,textarea')?.focus()}
+const opt=(arr,v)=>arr.map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join('');
+const chipSet=(name,sel)=>'<fieldset><legend>Add-ons</legend><div class="chips">'+ADDONS.map(a=>'<button type="button" class="chip" data-chip="'+name+'" aria-pressed="'+(sel.includes(a))+'">'+esc(a)+'</button>').join('')+'</div></fieldset>';
+const picked=n=>[...form.querySelectorAll('[data-chip="'+n+'"][aria-pressed=true]')].map(b=>b.textContent);
+const foot=(id,col,label)=>'<div class="row" style="justify-content:space-between"><div class="row"><button class="btn" value="ok">'+label+'</button><button type="button" class="btn plain" data-close>Cancel</button></div>'+(id?'<button type="button" class="btn sm danger" data-del="'+col+'" data-id="'+esc(id)+'">Delete</button>':'')+'</div>';
+
+function deliveryForm(d,offerId){
+ const o=S.offerings.find(x=>x.id===(d?.offering||offerId));
+ d=d||{client:'',offering:o?.id||'',addons:o?.addons||[],tone:'Polished',depth:'Pro',audience:'Execs',due:'',stage:0};
+ open('<h2>'+(d.id?'Customize delivery':'New delivery')+'</h2>'+
+ '<label>Client<input id="f-client" required value="'+esc(d.client)+'"></label>'+
+ '<label>Offering<select id="f-offer"><option value="">Custom delivery</option>'+S.offerings.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===d.offering?' selected':'')+'>'+esc(x.name)+' \u00b7 '+esc(x.tier)+'</option>').join('')+'</select></label>'+
+ chipSet('d',d.addons||[])+
+ '<div class="two"><label>Tone<select id="f-tone">'+opt(TONES,d.tone)+'</select></label><label>Depth<select id="f-depth">'+opt(DEPTHS,d.depth)+'</select></label><label>Audience<select id="f-aud">'+opt(AUDS,d.audience)+'</select></label></div>'+
+ '<div class="two"><label>Due<input id="f-due" type="date" value="'+esc(d.due)+'"></label><label>Stage<select id="f-stage">'+STAGES.map((s,i)=>'<option value="'+i+'"'+(i===(d.stage|0)?' selected':'')+'>'+s+'</option>').join('')+'</select></label></div>'+
+ '<label>Notes<textarea id="f-notes">'+esc(d.notes||'')+'</textarea></label>'+foot(d.id,'deliveries','Save delivery'),
+ ()=>save('deliveries',{...d,id:d.id||uid('d'),client:$('f-client').value.trim(),offering:$('f-offer').value,addons:picked('d'),tone:$('f-tone').value,depth:$('f-depth').value,audience:$('f-aud').value,due:$('f-due').value,stage:+$('f-stage').value,notes:$('f-notes').value}));
+ $('f-offer').addEventListener('change',e=>{const x=S.offerings.find(o=>o.id===e.target.value);if(x)form.querySelectorAll('[data-chip=d]').forEach(b=>b.setAttribute('aria-pressed',String((x.addons||[]).includes(b.textContent))))});
+}
+function offerForm(o){
+ o=o||{name:'',tier:libTier==='All'?'Starter':libTier,summary:'',addons:[],timeline:'',price:''};
+ open('<h2>'+(o.id?'Edit offering':'New offering')+'</h2>'+
+ '<label>Name<input id="f-name" required value="'+esc(o.name)+'"></label>'+
+ '<label>Tier<select id="f-tier">'+opt(TIERS,o.tier)+'</select></label>'+
+ '<label>What it is<textarea id="f-sum">'+esc(o.summary)+'</textarea></label>'+
+ chipSet('o',o.addons||[])+
+ '<div class="two"><label>Timeline<input id="f-time" placeholder="e.g. 2 weeks" value="'+esc(o.timeline)+'"></label><label>Price<input id="f-price" placeholder="e.g. $4,500" value="'+esc(o.price)+'"></label></div>'+
+ foot(o.id,'offerings','Save offering'),
+ ()=>save('offerings',{...o,id:o.id||uid('o'),name:$('f-name').value.trim(),tier:$('f-tier').value,summary:$('f-sum').value.trim(),addons:picked('o'),timeline:$('f-time').value.trim(),price:$('f-price').value.trim()}));
+}
+function workspaceForm(w,tpl){
+ const t=TEMPLATES[w?.template||tpl||'Sales enablement']||TEMPLATES.Blank;
+ w=w||{template:tpl||'Sales enablement',name:'',client:'',...t};
+ open('<h2>'+(w.id?'Edit notebook':'New Copilot Notebook')+'</h2>'+
+ '<label>Template<select id="f-tpl">'+opt(Object.keys(TEMPLATES),w.template)+'</select></label>'+
+ '<div class="two"><label>Notebook name<input id="f-wname" required value="'+esc(w.name)+'"></label><label>Client<input id="f-wclient" value="'+esc(w.client)+'"></label></div>'+
+ '<label>For delivery (optional)<select id="f-wdel"><option value="">None</option>'+S.deliveries.map(d=>'<option value="'+esc(d.id)+'"'+(d.id===w.delivery?' selected':'')+'>'+esc(d.client)+' \u00b7 '+esc(offerName(d.offering))+'</option>').join('')+'</select></label>'+
+ '<label>Purpose<textarea id="f-purpose">'+esc(w.purpose)+'</textarea></label>'+
+ '<label>Custom instructions for the notebook<textarea id="f-instr" style="min-height:120px">'+esc(w.instructions)+'</textarea></label>'+
+ '<label>Files and sources (one per line)<textarea id="f-src">'+esc(w.sources)+'</textarea></label>'+
+ '<label>Starter prompts (one per line)<textarea id="f-prompts">'+esc(w.prompts)+'</textarea></label>'+
+ foot(w.id,'workspaces','Save notebook'),
+ ()=>{const x={...w,id:w.id||uid('w'),template:$('f-tpl').value,name:$('f-wname').value.trim(),client:$('f-wclient').value.trim(),purpose:$('f-purpose').value,instructions:$('f-instr').value,sources:$('f-src').value,prompts:$('f-prompts').value,delivery:$('f-wdel').value};save('workspaces',x);if(!x.kit)setTimeout(()=>kitDialog(x),60)});
+ $('f-tpl').addEventListener('change',e=>{const n=TEMPLATES[e.target.value];[['f-purpose','purpose'],['f-instr','instructions'],['f-src','sources'],['f-prompts','prompts']].forEach(([i,k])=>$(i).value=n[k])});
+}
+function sheetText(w){
+ return 'COPILOT NOTEBOOK SETUP\n'+'Name: '+w.name+(w.client?'\nClient: '+w.client:'')+'\nTemplate: '+w.template+
+ '\n\nPURPOSE\n'+(w.purpose||'-')+'\n\nCUSTOM INSTRUCTIONS\n'+(w.instructions||'-')+
+ '\n\nFILES AND SOURCES TO ADD\n'+(lines(w.sources).map(s=>'- '+s).join('\n')||'-')+
+ '\n\nSTARTER PROMPTS\n'+(lines(w.prompts).map(s=>'- '+s).join('\n')||'-');
+}
+/* --- Microsoft 365 connection --- */
+const M='ms365';
+let mcpP=null;
+const getMcp=()=>mcpP||(mcpP=Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null));
+const blockText=r=>(r?.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');
+function parseItem(r){
+ let o=r?.payload&&typeof r.payload==='object'?r.payload:null;const t=blockText(r)||(typeof r?.payload==='string'?r.payload:'');
+ if(!o){try{o=JSON.parse(t)}catch(e){}}
+ const id=o?.id||o?.item?.id||(t.match(/"id"\s*:\s*"([^"]+)"/)||[])[1]||(t.match(/file:\/\/\/[^\/\s"]+\/([^\s"\/?]+)/)||[])[1];
+ const url=o?.webUrl||o?.item?.webUrl||(t.match(/https:\/\/[^\s"<>]+/)||[])[0];
+ return {id,url};
+}
+function why(e){
+ const c=e?.code;
+ if(c==='needs_reauth')return 'Your Microsoft 365 connection needs signing in again: claude.ai Settings, Connectors.';
+ if(c==='server_not_connected'||c==='selection_required')return 'Microsoft 365 isn\u2019t connected for this app. Check claude.ai Settings, Connectors.';
+ if(c==='not_in_manifest'||c==='approval_required'||c==='consent_required')return 'The studio needs your OK to use Microsoft 365. Try again and choose Allow.';
+ if(c==='blocked_by_policy')return 'That Microsoft 365 action isn\u2019t available from this app.';
+ if(c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='held_export')return e.message||'Microsoft 365 can\u2019t be reached from this view. Open the studio on claude.ai.';
+ if(c==='tool_error')return 'Microsoft 365 said: '+String(e.message||'it could not do that').slice(0,200);
+ return 'Microsoft 365 didn\u2019t answer. Check your OneDrive before trying again, in case part of it was created.';
+}
+const xml=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function docx(blocks){
+ const p=([kind,text])=>{const sz=kind==='h1'?40:kind==='h2'?28:22,b=kind!=='p'&&kind!=='li';
+  return '<w:p><w:pPr><w:spacing w:after="'+(kind==='h1'?200:120)+'"/>'+(kind==='li'?'<w:ind w:left="360"/>':'')+'</w:pPr><w:r><w:rPr>'+(b?'<w:b/>':'')+'<w:sz w:val="'+sz+'"/></w:rPr><w:t xml:space="preserve">'+(kind==='li'?'\u2022 ':'')+xml(text)+'</w:t></w:r></w:p>'};
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',{createFolders:false});
+ z.file('word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+blocks.map(p).join('')+'<w:sectPr/></w:body></w:document>',{createFolders:false});
+ return z.generateAsync({type:'base64',compression:'DEFLATE'});
+}
+function briefBlocks(w){
+ const d=S.deliveries.find(x=>x.id===w.delivery),o=d&&S.offerings.find(x=>x.id===d.offering);
+ const b=[['h1',w.name],['p','Client: '+(w.client||'-')]];
+ if(d){b.push(['p','Delivery: '+offerName(d.offering)+(o?' ('+o.tier+')':'')]);if(d.addons?.length)b.push(['p','Includes: '+d.addons.join(', ')]);b.push(['p','Tone: '+d.tone+' \u00b7 Depth: '+d.depth+' \u00b7 Audience: '+d.audience]);if(d.due)b.push(['p','Due: '+d.due])}
+ b.push(['h2','Purpose'],['p',w.purpose||'-'],['h2','How Copilot should work in this notebook'],['p',w.instructions||'-'],['h2','Files and sources to add']);
+ lines(w.sources).forEach(x=>b.push(['li',x]));if(!lines(w.sources).length)b.push(['p','-']);
+ if(d?.notes){b.push(['h2','Notes'],['p',d.notes])}
+ return b;
+}
+function promptBlocks(w){const b=[['h1','Starter prompts \u00b7 '+w.name],['p','Copy any of these into the notebook chat.']];lines(w.prompts).forEach(x=>b.push(['li',x]));return b}
+const folderName=w=>('Copilot Notebook - '+[w.client,w.name].filter(Boolean).join(' - ')).replace(/[\\\/:*?"<>|#%]/g,'-').slice(0,120);
+function kitDialog(w){
+ open('<h2>Create the notebook kit</h2><p class="muted" style="margin:0">The studio will add to your OneDrive, through your Microsoft 365 connection:</p>'+
+ '<ul class="steps" style="list-style:disc"><li>A folder named <b>'+esc(folderName(w))+'</b></li><li>Client brief.docx: purpose, instructions, files to add'+(w.delivery?', delivery details':'')+'</li><li>Starter prompts.docx</li></ul>'+
+ '<div id="kitStatus" class="mono" role="status"></div>'+
+ '<div class="row"><button type="button" class="btn" id="kitGo">Create in OneDrive</button><button type="button" class="btn plain" data-close>Not now</button></div>',null);
+ $('kitGo').addEventListener('click',()=>makeKit(w));
+}
+async function makeKit(w){
+ const go=$('kitGo'),out=$('kitStatus'),say=m=>{out.textContent=m};
+ go.disabled=true;go.textContent='Working\u2026';
+ const mcp=await getMcp();
+ if(!mcp){say('Microsoft 365 can\u2019t be reached from this view. Open the studio on claude.ai and try again.');go.disabled=false;go.textContent='Try again';return}
+ if(!window.JSZip){say('The document builder didn\u2019t load. Reload the page and try again.');go.disabled=false;go.textContent='Try again';return}
+ let step='';
+ try{
+  step='Finding your OneDrive\u2026';say(step);
+  const dr=await mcp.callTool(M,'read_resource',{uri:'drive:///users/me'});
+  const driveId=(blockText(dr)||String(dr?.payload||'')).match(/file:\/\/\/([^\/\s"]+)/)?.[1];
+  if(!driveId)throw {code:'tool_error',message:'could not find your OneDrive'};
+  step='Creating the folder\u2026';say(step);
+  const f=parseItem(await mcp.callTool(M,'sharepoint_create_folder',{driveId,name:folderName(w),conflictBehavior:'rename'}));
+  if(!f.id)throw {code:'tool_error',message:'the folder was created but the studio could not read its id'};
+  const kit={driveId,folderId:f.id,folderUrl:/^https:\/\//.test(f.url||'')?f.url:'',at:Date.now(),files:[]};
+  await save('workspaces',{...w,kit});w={...w,kit};
+  step='Adding the client brief\u2026';say(step);
+  await mcp.callTool(M,'sharepoint_upload_file',{driveId,parentItemId:f.id,filename:'Client brief.docx',contentBase64:await docx(briefBlocks(w)),conflictBehavior:'rename'});
+  kit.files.push('Client brief.docx');
+  step='Adding starter prompts\u2026';say(step);
+  await mcp.callTool(M,'sharepoint_upload_file',{driveId,parentItemId:f.id,filename:'Starter prompts.docx',contentBase64:await docx(promptBlocks(w)),conflictBehavior:'rename'});
+  kit.files.push('Starter prompts.docx');
+  await save('workspaces',{...w,kit});
+  dlg.close();toast('Kit created');checklist(S.workspaces.find(x=>x.id===w.id)||{...w,kit});
+ }catch(e){
+  say((step?'Stopped at: '+step.replace('\u2026','')+'. ':'')+why(e));go.disabled=false;go.textContent='Try again';
+  if(w.kit){const cur=S.workspaces.find(x=>x.id===w.id);if(cur)save('workspaces',{...cur,kit:w.kit})}
+ }
+}
+function checklist(w){
+ const k=w.kit;
+ open('<h2>'+esc(w.name)+'</h2><p class="muted" style="margin:0">Finish it in Copilot. It takes about a minute.</p><ol class="steps">'+
+ '<li>Open <a href="https://m365.cloud.microsoft/" target="_blank" rel="noopener">Microsoft 365 Copilot</a>, go to <b>Notebooks</b> and choose <b>New notebook</b>.<div class="row" style="margin-top:8px"><button type="button" class="btn sm plain" data-copy="name">Copy name</button></div></li>'+
+ '<li>Choose <b>Add references</b> and pick the folder <b>'+esc(k?folderName(w):'(make the kit first)')+'</b> in your OneDrive, plus the client\u2019s own files.'+(k?.folderUrl?'<div class="row" style="margin-top:8px"><a class="btn sm plain" href="'+esc(k.folderUrl)+'" target="_blank" rel="noopener">Open folder</a></div>':'')+'</li>'+
+ '<li>Open the notebook\u2019s <b>custom instructions</b> and paste.<div class="row" style="margin-top:8px"><button type="button" class="btn sm plain" data-copy="instr">Copy instructions</button></div></li>'+
+ '<li>Paste the notebook\u2019s link here to mark it live.<label style="margin-top:8px">Notebook link<input id="f-nburl" type="url" placeholder="https://" value="'+esc(w.notebookUrl||'')+'"></label></li></ol>'+
+ '<div class="row"><button type="button" class="btn" id="nbSave">Save</button><button type="button" class="btn plain" data-close>Close</button>'+(k?'':'<button type="button" class="btn sm ghost" id="nbKit">Create kit</button>')+'</div>',null);
+ const copy=async(t)=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Couldn\u2019t copy. Select the text in Edit instead.')}};
+ form.querySelector('[data-copy=name]').addEventListener('click',()=>copy(w.name));
+ form.querySelector('[data-copy=instr]').addEventListener('click',()=>copy(w.instructions||''));
+ $('nbSave').addEventListener('click',()=>{const u=$('f-nburl').value.trim();if(u&&!/^https:\/\//.test(u)){toast('Use a link that starts with https://');return}save('workspaces',{...w,notebookUrl:u});dlg.close();toast(u?'Marked live':'Saved')});
+ $('nbKit')?.addEventListener('click',()=>kitDialog(w));
+}
+
+/* ---------- events ---------- */
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;onSubmit&&onSubmit();dlg.close();toast('Saved')});
+form.addEventListener('click',e=>{
+ const c=e.target.closest('[data-chip]');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');return}
+ if(e.target.closest('[data-close]')){dlg.close();return}
+ const d=e.target.closest('[data-del]');
+ if(d){if(d.dataset.sure){remove(d.dataset.del,d.dataset.id);dlg.close();toast('Deleted')}else{d.dataset.sure=1;d.textContent='Tap again to delete'}}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#view [data-act]');if(!b)return;
+ const id=b.dataset.id,a=b.dataset.act;
+ if(a==='newDelivery')deliveryForm(null,b.dataset.offer);
+ else if(a==='editDelivery')deliveryForm(S.deliveries.find(x=>x.id===id));
+ else if(a==='advance'){const d=S.deliveries.find(x=>x.id===id);if(d){save('deliveries',{...d,stage:Math.min(3,(d.stage|0)+1)});toast('Moved to '+STAGES[Math.min(3,(d.stage|0)+1)])}}
+ else if(a==='newOffer')offerForm();
+ else if(a==='editOffer')offerForm(S.offerings.find(x=>x.id===id));
+ else if(a==='scale'){const o=S.offerings.find(x=>x.id===id);if(o){const t=TIERS[Math.min(2,TIERS.indexOf(o.tier)+1)];offerForm({...o,id:'',name:o.name.replace(/\s*(Starter|Growth|Enterprise)$/,'')+' '+t,tier:t})}}
+ else if(a==='newWorkspace')workspaceForm(null,b.dataset.tpl);
+ else if(a==='editWorkspace')workspaceForm(S.workspaces.find(x=>x.id===id));
+ else if(a==='kit')kitDialog(S.workspaces.find(x=>x.id===id));
+ else if(a==='checklist')checklist(S.workspaces.find(x=>x.id===id));
+ else if(a==='tier'){libTier=b.dataset.v;render()}
+ else if(a==='dTab'){dTab=b.dataset.v;render()}
+});
+addEventListener('hashchange',route);
+route();boot();
+}
+</script>
+</body>
+</html>
